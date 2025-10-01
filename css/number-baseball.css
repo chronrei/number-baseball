@@ -1,0 +1,275 @@
+/* --- 전체 페이지 스타일 --- */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #f0f4f8; /* 부드러운 배경색 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* --- 페이지 레이아웃 --- */
+.layout-wrapper {
+  display: flex;
+  align-items: flex-start; /* 컨테이너 상단 정렬 */
+  gap: 2rem; /* 게임과 규칙 사이 간격 */
+  width: 100%;
+  max-width: 820px; /* 전체 최대 너비 */
+  justify-content: center;
+}
+
+/* --- 게임 컨테이너 스타일 (카드 디자인) --- */
+.game-container {
+  background-color: white;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  flex-shrink: 0; /* 컨테이너 너비가 줄어들지 않도록 설정 */
+}
+
+/* --- 규칙 설명 구역 스타일 --- */
+.rules-container {
+  background-color: #ffffff;
+  padding: 2rem 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 340px;
+}
+
+.rules-container h2 {
+  font-size: 1.5rem; /* 24px */
+  color: #1e293b;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.75rem;
+  text-align: center;
+}
+
+.rules-container ul {
+  list-style-type: none; /* 기본 리스트 스타일 제거 */
+  padding-left: 0;
+  margin: 0;
+  text-align: left;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.rules-container li {
+  margin-bottom: 1rem;
+  padding-left: 1.75rem;
+  position: relative;
+}
+
+.rules-container li:last-child {
+  margin-bottom: 0;
+}
+
+.rules-container li::before {
+  content: '⚾';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: 1rem;
+}
+
+/* --- 타이포그래피 (제목, 설명) --- */
+h1 {
+  color: #1e293b; /* 진한 회색 */
+  font-size: 2.25rem; /* 36px */
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.instruction {
+  color: #64748b; /* 중간 회색 */
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+/* --- 입력 폼 스타일 --- */
+#form {
+  display: flex;
+  gap: 0.75rem; /* 입력창과 버튼 사이 간격 */
+  margin-bottom: 1.5rem;
+}
+
+#input {
+  flex-grow: 1; /* 남은 공간을 모두 차지 */
+  padding: 0.75rem 1rem;
+  font-size: 1.125rem; /* 18px */
+  border: 2px solid #cbd5e1; /* 연한 회색 테두리 */
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  text-align: center;
+  letter-spacing: 0.3em; /* 글자 간격 */
+  -moz-appearance: textfield; /* Firefox에서 숫자 화살표 제거 */
+}
+
+#input::-webkit-outer-spin-button,
+#input::-webkit-inner-spin-button {
+  -webkit-appearance: none; /* Chrome, Safari 등에서 숫자 화살표 제거 */
+  margin: 0;
+}
+
+#input::placeholder {
+  color: #94a3b8;
+  letter-spacing: normal;
+}
+
+#input:focus {
+  outline: none;
+  border-color: #3b82f6; /* 파란색 */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); /* 포커스 시 파란색 그림자 */
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: white;
+  background-color: #3b82f6; /* 파란색 */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background-color: #2563eb; /* 더 진한 파란색 */
+}
+
+button:active {
+  transform: scale(0.97); /* 클릭 시 살짝 작아지는 효과 */
+}
+
+/* --- 결과 로그창 스타일 --- */
+#logs {
+  height: 300px;
+  background-color: #f8fafc; /* 아주 연한 회색 */
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: left;
+  line-height: 1.6;
+}
+
+/* JavaScript로 로그를 추가할 때 이 클래스를 사용하면 좋습니다 */
+#logs p {
+  margin: 0 0 0.5rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  animation: fadeIn 0.4s ease-out;
+}
+
+#logs p:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- 반응형 디자인 --- */
+@media (max-width: 860px) {
+  .layout-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .game-container,
+  .rules-container {
+    max-width: 480px; /* 모바일 화면에서 너비 조정 */
+  }
+}
+
+/* 남은 횟수 카운터 스타일 */
+.tries-counter {
+  text-align: center;
+  margin: 12px 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #4a4a4a;
+}
+
+/* 🔮 메모 기능 CSS 추가 */
+#memo-container {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+#memo-container h2 {
+    margin-top: 0;
+    text-align: center;
+    font-size: 1.2em;
+}
+
+/* 🔮 메모 기능 CSS 수정 */
+#memo-pad {
+    /* 기존 flex 속성을 각 행으로 옮깁니다. */
+    /* 여기서는 행들을 세로로 정렬하기 위해 flex-direction을 추가할 수 있습니다. */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* 행들을 가운데 정렬 */
+    gap: 5px; /* 행 사이의 간격 */
+}
+
+/* 각 행에 대한 스타일을 추가합니다. */
+#memo-row1, #memo-row2 {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.memo-number {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ccc;
+    border-radius: 50%; /* 동그란 모양 */
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none; /* 텍스트 선택 방지 */
+    transition: all 0.2s ease;
+    background-color: white;
+}
+
+/* 데이터 속성을 이용한 상태별 스타일 */
+.memo-number[data-state="likely"] {
+    background-color: #d4edda; /* 초록 계열 */
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.memo-number[data-state="unlikely"] {
+    background-color: #f8d7da; /* 빨강 계열 */
+    border-color: #f5c6cb;
+    color: #721c24;
+    text-decoration: line-through; /* 취소선 */
+}

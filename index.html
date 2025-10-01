@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>숫자야구</title>
+
+    <link rel="stylesheet" href="css/number-baseball.css">
+  </head>
+
+  <body>
+    <div class="layout-wrapper">
+      <div class="game-container">
+        <h1>숫자야구 게임</h1>
+        <div class="instruction">
+          4자리 숫자를 맞춰보세요!
+        </div>
+        <form id="form">
+          <input type="text" id="input" placeholder="4자리 숫자 입력" maxlength="4">
+          <button>확인</button>
+        </form>
+        <div class="tries-counter">남은 횟수: 10</div>
+        <div id="logs"></div>
+        <div id="memo-container">
+          <h2>Memo Pad 🤔</h2>
+          <div id="memo-pad">
+            <div id="memo-row1"></div>
+            <div id="memo-row2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 새로 추가될 규칙 설명 구역 -->
+      <div class="rules-container">
+        <h2>게임 규칙</h2>
+        <ul>
+          <li>컴퓨터가 중복되지 않는 4자리 숫자를 생성합니다.</li>
+          <li>숫자와 위치가 모두 맞으면 스트라이크(S)입니다.</li>
+          <li>숫자는 맞지만 위치가 틀리면 볼(B)입니다.</li>
+          <li>입력은 1 ~ 9까지 각 숫자가 중복되지 않게 입력합니다.</li>
+          <li>이미 시도한 숫자는 입력할 수 없습니다.</li>
+          <li>10번의 기회 안에 4스트라이크를 만들면 승리합니다!</li>
+        </ul>
+      </div>
+    </div>
+
+    <script src="js/number-baseball.js"></script>
+  </body>
+</html>
